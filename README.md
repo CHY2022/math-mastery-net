@@ -167,12 +167,12 @@ math-mastery/
 └── README.md
 ```
 
-## 仓库地址
+## 原仓库地址
 
 - GitHub：https://github.com/kenowong/math-mastery
 - Gitee（国内访问更快）：https://gitee.com/kenowong/math-mastery
 
-## 作者
+## 原作者
 
 王维 · kenowong@me.com
 
