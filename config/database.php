@@ -6,9 +6,9 @@
 // 数据库配置
 // ============================================================
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'edu_2li_xyz');
-define('DB_USER', 'edu_2li_xyz');
-define('DB_PASS', 'FdTbdkSwsS4j5YX8');
+define('DB_NAME', '');
+define('DB_USER', '');
+define('DB_PASS', '');
 
 // ============================================================
 // 站点配置
