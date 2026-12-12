@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户帮助中心 · 融会贯通互联版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+            background: #f0f2f5;
+            color: #1f2937;
+            line-height: 1.7;
+            padding: 20px;
+        }
+        .help-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 40px 48px;
+        }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .help-wrapper { padding: 20px 16px; border-radius: 12px; }
+        }
+
+        .help-header {
+            text-align: center;
+            padding-bottom: 28px;
+            border-bottom: 2px solid #eef3ff;
+            margin-bottom: 28px;
+        }
+        .help-header .logo {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .help-header h1 {
+            font-size: 28px;
+            color: #1f2937;
+            margin: 0;
+        }
+        .help-header p {
+            color: #6b7280;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+        .help-header .version {
+            display: inline-block;
+            background: #eef3ff;
+            color: #2f6fed;
+            padding: 0 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* 快速导航 */
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 14px 18px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 28px;
+            border: 1px solid #e5e7eb;
+        }
+        .quick-nav a {
+            color: #2f6fed;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+        .quick-nav a:hover {
+            background: #eef3ff;
+        }
+        .quick-nav .sep {
+            color: #d1d5db;
+        }
+
+        /* 目录 */
+        .toc {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 28px;
+            border: 1px solid #e5e7eb;
+        }
+        .toc h3 {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 4px 16px;
+        }
+        .toc-grid a {
+            color: #1f2937;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 3px 0;
+            display: block;
+            border-bottom: 1px solid transparent;
+            transition: 0.15s;
+        }
+        .toc-grid a:hover {
+            color: #2f6fed;
+            border-bottom-color: #2f6fed;
+        }
+        @media (max-width: 480px) {
+            .toc-grid { grid-template-columns: 1fr; }
+        }
+
+        /* 内容区 */
+        .help-section {
+            margin-bottom: 36px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        .help-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .help-section h2 {
+            font-size: 22px;
+            color: #1f2937;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .help-section h2 .badge {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 0 12px;
+            border-radius: 12px;
+            background: #eef3ff;
+            color: #2f6fed;
+        }
+        .help-section h2 .badge.green { background: #e7f6ee; color: #16a34a; }
+        .help-section h2 .badge.orange { background: #fef3c7; color: #d97706; }
+        .help-section h2 .badge.purple { background: #ede9fe; color: #7c3aed; }
+
+        .help-section h3 {
+            font-size: 17px;
+            color: #1f2937;
+            margin: 18px 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .help-section h4 {
+            font-size: 14px;
+            color: #374151;
+            margin: 14px 0 6px 0;
+        }
+        .help-section p {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        .help-section ul,
+        .help-section ol {
+            padding-left: 22px;
+            margin: 6px 0 10px 0;
+        }
+        .help-section li {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 5px;
+            line-height: 1.7;
+        }
+        .help-section li strong {
+            color: #1f2937;
+        }
+        .help-section .highlight {
+            background: #f0f4ff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #2f6fed;
+            margin: 10px 0;
+        }
+        .help-section .highlight.green { border-left-color: #16a34a; background: #e7f6ee; }
+        .help-section .highlight.orange { border-left-color: #d97706; background: #fef3c7; }
+        .help-section .highlight.purple { border-left-color: #7c3aed; background: #ede9fe; }
+        .help-section .highlight.red { border-left-color: #dc2626; background: #fdeaea; }
+        .help-section .highlight strong { color: #1f2937; }
+
+        .help-section .step-list {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+        }
+        .help-section .step-list li {
+            position: relative;
+            padding: 6px 0 6px 36px;
+            border-bottom: 1px solid #f1f3f5;
+            font-size: 14px;
+        }
+        .help-section .step-list li:last-child { border-bottom: none; }
+        .help-section .step-list li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #eef3ff;
+            color: #2f6fed;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .help-section .tag {
+            display: inline-block;
+            padding: 1px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-right: 4px;
+        }
+        .help-section .tag.blue { background: #eef3ff; color: #2f6fed; }
+        .help-section .tag.green { background: #e7f6ee; color: #16a34a; }
+        .help-section .tag.orange { background: #fef3c7; color: #d97706; }
+        .help-section .tag.purple { background: #ede9fe; color: #7c3aed; }
+        .help-section .tag.red { background: #fdeaea; color: #dc2626; }
+
+        .help-section .role-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 16px 0;
+        }
+        .help-section .role-tabs .tab {
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #6b7280;
+        }
+        .help-section .role-tabs .tab.active {
+            background: #2f6fed;
+            color: #fff;
+            border-color: #2f6fed;
+        }
+        .help-section .role-tabs .tab:hover:not(.active) {
+            border-color: #2f6fed;
+            color: #1f2937;
+        }
+
+        .help-section .role-content {
+            display: none;
+        }
+        .help-section .role-content.active {
+            display: block;
+        }
+
+        .help-section .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+        .help-section .grid-2 .item {
+            background: #f8fafc;
+            padding: 14px 18px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .help-section .grid-2 .item .icon { font-size: 28px; display: block; margin-bottom: 4px; }
+        .help-section .grid-2 .item .title { font-weight: 600; font-size: 14px; color: #1f2937; }
+        .help-section .grid-2 .item .desc { font-size: 13px; color: #6b7280; }
+        @media (max-width: 640px) {
+            .help-section .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .help-footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px solid #eef3ff;
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        .help-footer a {
+            color: #2f6fed;
+            text-decoration: none;
+        }
+        .help-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* 暗色模式适配 */
+        @media (prefers-color-scheme: dark) {
+            body { background: #0f172a; }
+            .help-wrapper { background: #1e293b; }
+            .help-header h1 { color: #e2e8f0; }
+            .help-header p { color: #94a3b8; }
+            .help-section h2 { color: #e2e8f0; }
+            .help-section h3 { color: #e2e8f0; }
+            .help-section h4 { color: #c8c0d8; }
+            .help-section p { color: #c8c0d8; }
+            .help-section li { color: #c8c0d8; }
+            .help-section li strong { color: #e2e8f0; }
+            .help-section .highlight { background: #1a2332; }
+            .help-section .highlight strong { color: #e2e8f0; }
+            .help-section .highlight.green { background: #1a2332; border-left-color: #4ade80; }
+            .help-section .highlight.orange { background: #1a2332; border-left-color: #fbbf24; }
+            .help-section .highlight.purple { background: #1a2332; border-left-color: #a78bfa; }
+            .help-section .highlight.red { background: #1a2332; border-left-color: #f87171; }
+            .help-section .step-list li { border-color: #334155; }
+            .help-section .step-list li::before { background: #1a2332; color: #60a5fa; }
+            .help-section .grid-2 .item { background: #1a2332; border-color: #334155; }
+            .help-section .grid-2 .item .title { color: #e2e8f0; }
+            .help-section .grid-2 .item .desc { color: #94a3b8; }
+            .help-section .role-tabs .tab { background: #1a2332; border-color: #334155; color: #94a3b8; }
+            .help-section .role-tabs .tab.active { background: #2f6fed; color: #fff; border-color: #2f6fed; }
+            .help-section .role-tabs .tab:hover:not(.active) { border-color: #2f6fed; color: #e2e8f0; }
+            .quick-nav { background: #1a2332; border-color: #334155; }
+            .quick-nav a { color: #60a5fa; }
+            .quick-nav a:hover { background: #1a2332; }
+            .toc { background: #1a2332; border-color: #334155; }
+            .toc h3 { color: #94a3b8; }
+            .toc-grid a { color: #c8c0d8; }
+            .toc-grid a:hover { color: #60a5fa; }
+            .help-footer { border-color: #334155; color: #94a3b8; }
+            .help-footer a { color: #60a5fa; }
+            .help-header .version { background: #1a2332; color: #60a5fa; }
+        }
+    </style>
+</head>
+<body>
+    <div class="help-wrapper">
+
+        <!-- ============================================================
+        头部
+        ============================================================ -->
+        <div class="help-header">
+            <span class="logo">📖</span>
+            <h1>用户帮助中心</h1>
+            <p>「融会贯通」互联版 · 中小学数学技巧学习平台</p>
+            <span class="version">v1.0 · 2026年</span>
+        </div>
+
+        <!-- ============================================================
+        快速导航
+        ============================================================ -->
+        <div class="quick-nav">
+            <a href="#section-student">🎓 学生</a>
+            <span class="sep">|</span>
+            <a href="#section-parent">👨‍👩‍👦 家长</a>
+            <span class="sep">|</span>
+            <a href="#section-school">🏫 学校</a>
+            <span class="sep">|</span>
+            <a href="#section-training">📚 培训机构</a>
+            <span class="sep">|</span>
+            <a href="#section-faq">❓ 常见问题</a>
+            <span class="sep">|</span>
+            <a href="#section-support">📧 技术支持</a>
+        </div>
+
+        <!-- ============================================================
+        目录
+        ============================================================ -->
+        <div class="toc">
+            <h3>📌 目录</h3>
+            <div class="toc-grid">
+                <a href="#section-overview">1. 平台简介</a>
+                <a href="#section-student">2. 学生使用指南</a>
+                <a href="#section-parent">3. 家长使用指南</a>
+                <a href="#section-school">4. 学校使用指南</a>
+                <a href="#section-training">5. 培训机构使用指南</a>
+                <a href="#section-common">6. 通用功能</a>
+                <a href="#section-faq">7. 常见问题</a>
+                <a href="#section-support">8. 技术支持</a>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        1. 平台简介
+        ============================================================ -->
+        <div class="help-section" id="section-overview">
+            <h2>📖 1. 平台简介</h2>
+            <p>
+                「融会贯通」互联版是一个<b>中小学数学方法学习与练习平台</b>，覆盖小学到高中核心解题技巧。
+                平台通过 <span class="tag blue">参数化随机出题</span>、
+                <span class="tag green">学习路径追踪</span>、
+                <span class="tag orange">薄弱点自动记录</span>，
+                帮助您高效掌握数学方法。
+            </p>
+            <div class="highlight">
+                <strong>💡 核心理念：</strong>
+                每轮练习随机出题、永不重样，让每个学生都能充分掌握学习技巧。
+                做错的题目自动记入薄弱点，集中复习直至完全掌握。
+            </div>
+            <p>
+                平台支持四种用户角色：
+                <span class="tag blue">🎓 学生</span>
+                <span class="tag green">👨‍👩‍👦 家长</span>
+                <span class="tag orange">🏫 学校</span>
+                <span class="tag purple">📚 培训机构</span>
+            </p>
+        </div>
+
+        <!-- ============================================================
+        2. 学生使用指南
+        ============================================================ -->
+        <div class="help-section" id="section-student">
+            <h2>🎓 2. 学生使用指南 <span class="badge">核心用户</span></h2>
+
+            <h3>2.1 注册与登录</h3>
+            <ol class="step-list">
+                <li>访问平台首页，点击 <strong>「立即注册」</strong></li>
+                <li>填写用户名、真实姓名、邮箱、密码等信息</li>
+                <li>选择角色为 <strong>「学生」</strong></li>
+                <li>填写学校、培训机构、年级等可选信息</li>
+                <li>获取邮箱验证码并验证</li>
+                <li>点击 <strong>「创建账号」</strong> 完成注册</li>
+                <li>注册成功后自动登录，进入控制台</li>
+            </ol>
+            <div class="highlight green">
+                💡 <strong>提示：</strong> 如果已有账号，点击 <strong>「登录」</strong> 输入用户名或邮箱即可。
+            </div>
+
+            <h3>2.2 学习路径</h3>
+            <p>
+                学习路径按 <strong>小学 → 中学 → 高中</strong> 三个阶段排列，每个阶段内细分到年级。
+            </p>
+            <ul>
+                <li><strong>小学各年级、中学各年级</strong>：年级内技巧按顺序解锁，掌握当前技巧后才能解锁下一个</li>
+                <li><strong>高中</strong>：所有技巧均可直接进入，按需选择学习</li>
+            </ul>
+            <div class="grid-2">
+                <div class="item">
+                    <span class="icon">🔓</span>
+                    <div class="title">解锁规则</div>
+                    <div class="desc">完成「通关测试」即可解锁下一个技巧</div>
+                </div>
+                <div class="item">
+                    <span class="icon">📌</span>
+                    <div class="title">状态标识</div>
+                    <div class="desc">🔒 未解锁 · 📖 学习中 · ✅ 已掌握</div>
+                </div>
+            </div>
+
+            <h3>2.3 学习技巧</h3>
+            <p>点击技巧的 <strong>「去学习」</strong> 进入学习页面，每个技巧包含：</p>
+            <ul>
+                <li><span class="tag blue">名师口诀</span> — 朗朗上口的记忆口诀</li>
+                <li><span class="tag green">解题步骤</span> — 分步拆解答题思路</li>
+                <li><span class="tag orange">分层题库</span> — 基础/进阶/易错 三类题目</li>
+                <li><span class="tag purple">🎬 教学视频</span> — 部分技巧配有视频讲解</li>
+                <li><span class="tag red">🖼️ SVG配图</span> — 部分技巧配有动态配图</li>
+            </ul>
+            <div class="highlight">
+                <strong>⏱️ 学习计时：</strong> 学习页面会记录学习时间。
+                无视频的技巧需学习至少 <strong>30秒</strong>，有视频的技巧需学习 <strong>30秒 + 视频总时长</strong>，
+                达到要求后才算一次有效学习。
+            </div>
+
+            <h3>2.4 练习与通关</h3>
+            <ul>
+                <li>
+                    <strong>📝 自由练习</strong><br>
+                    点击 <strong>「练习」</strong> 开始随机出题。每轮 8 道题，做错的题目自动记入薄弱点。
+                    可反复练习，直到完全掌握。
+                </li>
+                <li>
+                    <strong>🏆 通关测试</strong><br>
+                    点击 <strong>「通关测试」</strong> 检验掌握程度。<br>
+                    通关条件：<span class="tag red">正确率 ≥ 80%</span> 且 <span class="tag red">薄弱点清零</span>。
+                </li>
+                <li>
+                    <strong>🔍 薄弱点复习</strong><br>
+                    在侧边栏点击 <strong>「薄弱点复习」</strong> 集中攻克错题。<br>
+                    做对即清除，做错继续保留，直至全部清除。
+                </li>
+            </ul>
+            <div class="highlight orange">
+                💡 <strong>通关技巧：</strong> 建议先复习薄弱点，再进行通关测试。
+                薄弱点不清零，无法通关！
+            </div>
+
+            <h3>2.5 查看进度</h3>
+            <p>
+                点击侧边栏 <strong>「我的进度」</strong> 查看学习统计：
+            </p>
+            <ul>
+                <li>📖 学习次数 — 有效学习的次数</li>
+                <li>✏️ 练习次数 — 完成练习的轮数</li>
+                <li>🏆 通关数 — 已通关的技巧数量</li>
+                <li>📌 薄弱点 — 当前待复习的薄弱点数量</li>
+            </ul>
+            <p>可按 <strong>阶段/年级</strong> 筛选查看特定范围内的进度。</p>
+
+            <h3>2.6 AI 智慧学习</h3>
+            <p>
+                点击侧边栏 <strong>「智慧学习」</strong> 进入 AI 对话界面。
+            </p>
+            <ul>
+                <li><strong>数学题解答</strong> — 输入题目，AI 提供分步解析</li>
+                <li><strong>概念讲解</strong> — 用通俗语言解释复杂概念</li>
+                <li><strong>编程帮助</strong> — 代码生成、调试、算法讲解</li>
+                <li><strong>写作辅助</strong> — 作文润色、文案创作、内容总结</li>
+            </ul>
+            <div class="highlight purple">
+                💡 AI 回答仅供参考，建议结合教材和练习进行学习。
+            </div>
+
+            <h3>2.7 个人信息</h3>
+            <p>
+                点击侧边栏 <strong>「个人信息」</strong> 可修改：
+            </p>
+            <ul>
+                <li>姓名、性别、邮箱</li>
+                <li>学校、培训机构、年级</li>
+                <li>登录密码</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================
+        3. 家长使用指南
+        ============================================================ -->
+        <div class="help-section" id="section-parent">
+            <h2>👨‍👩‍👦 3. 家长使用指南 <span class="badge green">监护角色</span></h2>
+
+            <h3>3.1 注册与登录</h3>
+            <p>注册时选择角色为 <strong>「家长」</strong>，其他步骤与学生相同。</p>
+
+            <h3>3.2 绑定孩子</h3>
+            <ol class="step-list">
+                <li>登录后进入 <strong>「控制台」</strong></li>
+                <li>点击 <strong>「绑定孩子」</strong> 按钮</li>
+                <li>输入孩子的 <strong>用户名</strong>（孩子注册时填写的用户名）</li>
+                <li>点击确认，绑定成功</li>
+            </ol>
+            <div class="highlight green">
+                💡 一个家长可以绑定 <strong>多个孩子</strong>，方便查看所有孩子的学习情况。
+            </div>
+
+            <h3>3.3 查看孩子的学习情况</h3>
+            <p>绑定成功后，在侧边栏可以查看：</p>
+            <ul>
+                <li><strong>📚 孩子学习路径</strong> — 查看孩子的学习进度和技巧掌握情况</li>
+                <li><strong>🔍 孩子薄弱点</strong> — 查看孩子需要加强的知识点</li>
+                <li><strong>📈 孩子进度</strong> — 查看孩子的学习统计数据</li>
+            </ul>
+            <div class="grid-2">
+                <div class="item">
+                    <span class="icon">📊</span>
+                    <div class="title">控制台概览</div>
+                    <div class="desc">查看所有孩子的学习汇总数据</div>
+                </div>
+                <div class="item">
+                    <span class="icon">🔗</span>
+                    <div class="title">解除绑定</div>
+                    <div class="desc">可随时解除与孩子的绑定关系</div>
+                </div>
+            </div>
+
+            <h3>3.4 切换查看不同孩子</h3>
+            <p>
+                如果绑定了多个孩子，点击侧边栏的「孩子学习路径」等菜单时，
+                会弹出孩子选择器，选择要查看的孩子即可切换。
+            </p>
+        </div>
+
+        <!-- ============================================================
+        4. 学校使用指南
+        ============================================================ -->
+        <div class="help-section" id="section-school">
+            <h2>🏫 4. 学校使用指南 <span class="badge orange">管理角色</span></h2>
+
+            <h3>4.1 注册与登录</h3>
+            <p>注册时选择角色为 <strong>「学校」</strong>，填写机构名称和层级（小学/初级中学/高级中学）。</p>
+
+            <h3>4.2 查看下属学生</h3>
+            <p>
+                学校账号可以查看所有 <strong>学校字段匹配</strong> 的学生（学生注册时填写的学校名称）。
+            </p>
+            <ul>
+                <li><strong>📚 学生学习路径</strong> — 查看学生的学习进度</li>
+                <li><strong>🔍 学生薄弱点</strong> — 查看学生的薄弱环节</li>
+                <li><strong>📈 学生进度</strong> — 查看学生的学习统计</li>
+            </ul>
+
+            <h3>4.3 学生筛选</h3>
+            <p>
+                在控制台的学生列表中，可以：
+            </p>
+            <ul>
+                <li><strong>🔍 搜索</strong> — 按姓名或用户名搜索学生</li>
+                <li><strong>📌 排序</strong> — 按姓名、薄弱点数量、学习次数排序</li>
+                <li><strong>📄 分页</strong> — 每页显示 5/10/20/50 条记录</li>
+                <li><strong>📊 年级统计</strong> — 查看各年级的学生分布</li>
+            </ul>
+
+            <h3>4.4 查看学生详情</h3>
+            <p>
+                在学生列表中点击 <strong>📚 学习路径</strong>、<strong>🔍 薄弱点</strong>、
+                <strong>📈 进度</strong> 按钮，可查看该学生的详细学习数据。
+            </p>
+        </div>
+
+        <!-- ============================================================
+        5. 培训机构使用指南
+        ============================================================ -->
+        <div class="help-section" id="section-training">
+            <h2>📚 5. 培训机构使用指南 <span class="badge purple">管理角色</span></h2>
+
+            <h3>5.1 注册与登录</h3>
+            <p>注册时选择角色为 <strong>「培训机构」</strong>，填写机构名称和层级。</p>
+
+            <h3>5.2 查看下属学生</h3>
+            <p>
+                培训机构账号可以查看所有 <strong>培训字段匹配</strong> 的学生（学生注册时填写的培训机构名称）。
+            </p>
+            <ul>
+                <li><strong>📚 学生学习路径</strong> — 查看学生的学习进度</li>
+                <li><strong>🔍 学生薄弱点</strong> — 查看学生的薄弱环节</li>
+                <li><strong>📈 学生进度</strong> — 查看学生的学习统计</li>
+            </ul>
+
+            <h3>5.3 学生筛选</h3>
+            <p>
+                培训机构在学生列表中额外支持 <strong>按学校筛选</strong>，
+                方便查看来自不同学校的学生情况。
+            </p>
+            <ul>
+                <li><strong>🏫 学校筛选</strong> — 按学生所在的学校筛选</li>
+                <li><strong>📌 年级筛选</strong> — 按年级筛选学生</li>
+                <li><strong>🔍 搜索</strong> — 按姓名或用户名搜索</li>
+            </ul>
+
+            <h3>5.4 查看学生详情</h3>
+            <p>
+                在学生列表中点击对应按钮，可查看该学生的详细学习数据。
+            </p>
+        </div>
+
+        <!-- ============================================================
+        6. 通用功能
+        ============================================================ -->
+        <div class="help-section" id="section-common">
+            <h2>🔧 6. 通用功能</h2>
+
+            <h3>6.1 站内信</h3>
+            <p>
+                点击侧边栏 <strong>「站内信」</strong> 查看系统通知和管理员消息。
+            </p>
+            <ul>
+                <li><strong>📢 系统消息</strong> — 系统自动发送的通知</li>
+                <li><strong>👋 欢迎消息</strong> — 注册时自动发送</li>
+                <li><strong>🏆 成就祝贺</strong> — 通关时自动发送</li>
+                <li><strong>🎉 节日祝福</strong> — 节假日自动发送</li>
+            </ul>
+            <div class="highlight">
+                💡 侧边栏会显示 <strong>未读消息数量</strong>，点击即可查看详情。
+                支持标记已读/未读、删除等操作。
+            </div>
+
+            <h3>6.2 文档资源</h3>
+            <p>
+                点击侧边栏 <strong>「文档资源」</strong> 浏览学习资料。
+            </p>
+            <ul>
+                <li><strong>📂 分类浏览</strong> — 按类型、格式、学科、年级筛选</li>
+                <li><strong>🔍 搜索</strong> — 关键词搜索文档</li>
+                <li><strong>📇 卡片/列表</strong> — 两种视图模式切换</li>
+                <li><strong>⬇️ 下载</strong> — 点击下载按钮，在新窗口打开网盘链接</li>
+                <li><strong>📤 分享文档</strong> — 登录后点击「分享文档」提交优质资源</li>
+                <li><strong>🚨 举报</strong> — 发现违规内容可提交举报</li>
+            </ul>
+            <div class="highlight orange">
+                💡 提交的文档需要管理员审核通过后才会展示。
+            </div>
+
+            <h3>6.3 主题切换</h3>
+            <p>
+                页面右上角可以切换主题：
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;">
+                <span style="display:inline-block;padding:2px 14px;border-radius:4px;background:#2f6fed;color:#fff;font-size:13px;">默认蓝</span>
+                <span style="display:inline-block;padding:2px 14px;border-radius:4px;background:#16a34a;color:#fff;font-size:13px;">清新绿</span>
+                <span style="display:inline-block;padding:2px 14px;border-radius:4px;background:#7c3aed;color:#fff;font-size:13px;">典雅紫</span>
+                <span style="display:inline-block;padding:2px 14px;border-radius:4px;background:#d97706;color:#fff;font-size:13px;">暖阳橙</span>
+                <span style="display:inline-block;padding:2px 14px;border-radius:4px;background:#1f2937;color:#fff;font-size:13px;">🌓 自动（跟随系统）</span>
+            </div>
+
+            <h3>6.4 侧边栏折叠</h3>
+            <p>
+                桌面端点击侧边栏顶部的 <strong>◀</strong> 按钮可折叠/展开侧边栏，
+                为内容区域提供更多空间。
+            </p>
+        </div>
+
+        <!-- ============================================================
+        7. 常见问题
+        ============================================================ -->
+        <div class="help-section" id="section-faq">
+            <h2>❓ 7. 常见问题</h2>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：如何解锁下一个技巧？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：完成当前技巧的「通关测试」即可解锁下一个技巧（小学各年级、初一初二年级适用）。
+                    通关条件：正确率 ≥ 80% 且薄弱点清零。
+                </p>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：薄弱点如何清除？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：在「薄弱点复习」中把题目做对即可清除。做错会继续保留，直到做对为止。
+                    建议集中复习，一次性清除所有薄弱点。
+                </p>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：通关测试需要多少分？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：需要达到 <strong>≥ 80% 正确率</strong> 且 <strong>薄弱点清零</strong> 才能通关。
+                    两个条件缺一不可！
+                </p>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：家长如何绑定孩子？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：在「控制台」点击「绑定孩子」按钮，输入孩子的用户名即可。
+                    需要孩子已经注册账号。
+                </p>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：如何修改个人信息？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：点击侧边栏「个人信息」即可修改姓名、邮箱、密码等信息。
+                    用户名不可修改。
+                </p>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：忘记密码怎么办？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：在登录页面点击「忘记密码」，输入注册邮箱获取验证码重置密码。
+                </p>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：什么是参数化随机出题？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：每次练习的题目都是通过算法动态生成的，而不是从固定题库抽取。
+                    这意味着每次练习的题目都不同，永不重样，充分锻炼解题能力。
+                </p>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：学习次数如何计算？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：进入「去学习」页面后开始计时。无视频的技巧需学习至少 <strong>30秒</strong>，
+                    有视频的技巧需学习 <strong>30秒 + 视频总时长</strong>，达到要求后才算一次有效学习。
+                </p>
+            </div>
+
+            <div style="margin-bottom:14px;">
+                <div style="font-weight:600;font-size:15px;color:#1f2937;">Q：学校/培训机构如何查看学生？</div>
+                <p style="font-size:14px;color:#6b7280;margin:2px 0 0 0;">
+                    A：学生注册时填写了学校或培训机构名称后，会自动关联。
+                    在控制台的学生列表中即可查看所有关联学生的学习情况。
+                </p>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        8. 技术支持
+        ============================================================ -->
+        <div class="help-section" id="section-support">
+            <h2>📧 8. 技术支持</h2>
+
+            <p>
+                💡 如有问题或建议，欢迎联系我们：
+            </p>
+            <div style="background:#f8fafc;padding:14px 18px;border-radius:8px;margin:8px 0;">
+                <div>📧 邮箱：<a href="mailto:c@2li.xyz">c@2li.xyz</a></div>
+                <div>📞 电话：<a href="tel:19228663320">19228663320</a></div>
+                <div>💬 QQ：<a href="tencent://message/?uin=94754106">94754106</a></div>
+            </div>
+
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e5e7eb;">
+                <div style="font-weight:600;font-size:14px;color:#1f2937;margin-bottom:6px;">🏢 旗下作品</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
+                    <a href="https://app.2li.xyz/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f8fafc;border-radius:6px;border:1px solid #e5e7eb;text-decoration:none;color:#1f2937;transition:0.2s;">
+                        <span>🔬</span>
+                        <div><div style="font-weight:600;font-size:13px;">检验检测机构管理系统</div><div style="font-size:11px;color:#6b7280;">app.2li.xyz</div></div>
+                    </a>
+                    <a href="https://ai.2li.xyz/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f8fafc;border-radius:6px;border:1px solid #e5e7eb;text-decoration:none;color:#1f2937;transition:0.2s;">
+                        <span>🤖</span>
+                        <div><div style="font-weight:600;font-size:13px;">而立居AI聚合创作工坊</div><div style="font-size:11px;color:#6b7280;">ai.2li.xyz</div></div>
+                    </a>
+                    <a href="https://pan.2li.xyz/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f8fafc;border-radius:6px;border:1px solid #e5e7eb;text-decoration:none;color:#1f2937;transition:0.2s;">
+                        <span>☁️</span>
+                        <div><div style="font-weight:600;font-size:13px;">而立云共享</div><div style="font-size:11px;color:#6b7280;">pan.2li.xyz</div></div>
+                    </a>
+                    <a href="https://123.2li.xyz/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f8fafc;border-radius:6px;border:1px solid #e5e7eb;text-decoration:none;color:#1f2937;transition:0.2s;">
+                        <span>🧭</span>
+                        <div><div style="font-weight:600;font-size:13px;">而立导航</div><div style="font-size:11px;color:#6b7280;">123.2li.xyz</div></div>
+                    </a>
+                    <a href="https://edu.2li.xyz/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#eef3ff;border-radius:6px;border:1px solid #2f6fed;text-decoration:none;color:#1f2937;transition:0.2s;">
+                        <span>📚</span>
+                        <div><div style="font-weight:600;font-size:13px;color:#2f6fed;">融会贯通互联版</div><div style="font-size:11px;color:#2f6fed;">edu.2li.xyz</div></div>
+                    </a>
+                    <a href="https://www.2li.xyz/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f8fafc;border-radius:6px;border:1px solid #e5e7eb;text-decoration:none;color:#1f2937;transition:0.2s;">
+                        <span>🏠</span>
+                        <div><div style="font-weight:600;font-size:13px;">而立居官网</div><div style="font-size:11px;color:#6b7280;">www.2li.xyz</div></div>
+                    </a>
+                </div>
+            </div>
+
+            <div style="margin-top:12px;font-size:12px;color:#6b7280;border-top:1px solid #e5e7eb;padding-top:12px;">
+                本程序基于 <strong>math-mastery</strong> 开源项目二次开发 · 融会贯通互联版<br>
+                💡 项目扩展边界由生成器决定：新增知识点需单独实现生成逻辑，而非向题库追加题目。
+            </div>
+        </div>
+
+        <!-- ============================================================
+        底部
+        ============================================================ -->
+        <div class="help-footer">
+            <p>
+                「融会贯通」互联版 · 中小学数学技巧学习平台<br>
+                <a href="https://www.2li.xyz/" target="_blank">而立居</a> © 2025
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>

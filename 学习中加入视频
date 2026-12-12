@@ -1,0 +1,29 @@
+    // ============================================================
+    // 【方式一】多个嵌入视频（推荐）
+    // ============================================================
+    videos: [
+      {
+        title: '📺 抬腿法详解',
+        embed: '//player.bilibili.com/player.html?bvid=BV1xxxxx&page=1&high_quality=1',
+        type: 'embed',
+        duration: 180
+      },
+      {
+        title: '📺 假设法练习',
+        embed: '//player.bilibili.com/player.html?bvid=BV1yyyyy&page=1&high_quality=1',
+        type: 'embed',
+        duration: 180
+      },
+      {
+        title: '📺 拓展提高',
+        embed: '//player.bilibili.com/player.html?bvid=BV1zzzzz&page=1&high_quality=1',
+        type: 'embed',
+        duration: 180
+      }
+    ],
+    
+    // 或者混合使用（嵌入 + 外链）
+    // videos: [
+    //   { title: '📺 详解视频', embed: '//player.bilibili.com/player.html?bvid=BV1xxxxx&page=1', type: 'embed', duration: 180 },
+    //   { title: '📺 补充讲解', url: 'https://www.bilibili.com/video/BV1yyyyy/', type: 'url' , duration: 180 }
+    // ],
